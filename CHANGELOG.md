@@ -3,6 +3,9 @@
 O número da versão fica em `ronda.version` (em `src/Ronda-core.js`) e no `package.json`, e aparece na dica do nome "Ronda" na barra.
 Esquema: `0.MENOR.CORREÇÃO` até a versão 1.0, que será a primeira publicada como gadget. Veja como subir a versão em [docs/desenvolvimento.md](docs/desenvolvimento.md#versões).
 
+## 0.7.25 — 27/11/2026
+- **Filas › Grandes remoções**: edições recentes no domínio principal que tiraram pelo menos 2000 bytes, com a porcentagem da página que saiu. Ficam de fora as reversões e as edições já desfeitas; para quem pode patrulhar, só as de quem não é autopatrulhado. O limite fica na seção nova *Preferências › Filas*.
+
 ## 0.7.24 — 26/11/2026
 - **Propor eliminação**: um botão só no lugar de ER, ESR e Consenso. O diálogo mostra os tipos que valem para a página, cada um com uma frase de explicação; ao continuar, abre o formulário de sempre do tipo escolhido.
 - **Prévia** opcional, como a dos avisos, em Manutenção, Esboço, Redirecionar e nas propostas rápida e semirrápida: mostra o diff do que vai mudar na página, sem gravar nada.
