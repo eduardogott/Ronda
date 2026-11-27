@@ -198,6 +198,8 @@ Com o direito `rollback` usa a reversão rápida da API; sem ele, desfaz até a 
 ### Preferências
 O link **Preferências do Ronda** no menu de ações abre um diálogo com as opções principais (vigilância, ícone, simulação, reversão, links rápidos, avisos, Desligar e Manutenção). Elas ficam salvas na sua conta (opção `userjs-ronda`) e valem em qualquer navegador. O `window.rondaConfig` do common.js, se existir, continua valendo por cima. O sufixo do resumo e a etiqueta (`summarySuffix`, `tag`) são fixos: não aparecem no diálogo e valores salvos por versões antigas são ignorados. Páginas criadas de propósito pelo Ronda (discussão de PE, redirecionamentos da proposta conjunta, #R numa página nova) são vigiadas por padrão, a menos que a opção escolhida seja "Deixar de vigiar".
 
+**Barra personalizada** (`toolbar`): em *Preferências › Barra*, cada botão tem ▲ ▼ e um menu (na barra, no menu "Mais" ou escondido), numa lista para patrulha e edição e noutra para as ações administrativas, que continuam no grupo da direita. A lista mostra os módulos não ocultos que a conta pode usar: os que têm `rights` só aparecem com pelo menos um desses direitos. A chave de cada botão é `ronda.moduleKey( mod )` (o `id`, ou `mod.key` quando o id se repete: o Eliminar usa `eliminar`, porque o Propor eliminação também tem o id `eliminacao`). `ronda.toolbarSort( mods, order )` aplica a ordem; com a ordem padrão, o diálogo grava `order: []`, para que mudanças futuras na ordem padrão continuem valendo. Os guardados no "Mais" vão para o fim do grupo deles, escondidos, e o botão **Mais ▾** (antes deles, no grupo de patrulha) mostra ou esconde todos de uma vez. No modo de teste, os escondidos também aparecem.
+
 ### Avisar fora do contexto de usuário
 Em diffs, reversões e versões antigas o Avisar sempre aparece. Se o diff não identifica o usuário (nome oculto, edição sua), o Ronda pergunta quem avisar antes de abrir o diálogo. O catálogo também tem as notificações de bloqueio do FastButtons (`bloqueado`, `bloqueado-disc`, `bloqueado-CPV`, `proxy`), que entram sob o título "Notificação de bloqueio", e o "Vandalismo repetido" vai para o topo da discussão.
 
@@ -246,6 +248,11 @@ window.rondaConfig = {
 	// summarySuffix e tag são fixos (não vêm das preferências):
 	// summarySuffix: ' (via [[User:Little Sunshine/Ronda|script]] #Ronda)', tag: null
 	icon: 'UserScript Ronda Icon.svg',  // ícone do Commons ao lado do nome na barra; null = sem ícone
+	toolbar: {                          // barra personalizada, com as chaves de ronda.moduleKey (o id, ou mod.key)
+		order: [],                      // ordem escolhida; vazio = ordem padrão (mod.order). Os botões fora da lista vêm depois
+		more: [],                       // guardados no menu "Mais", no fim do grupo deles
+		hidden: []                      // escondidos
+	},
 	watchlist: 'preferences',           // vigilância das páginas editadas: 'preferences' (segue as preferências do MediaWiki), 'watch', 'nochange' ou 'unwatch'
 	unlink: {
 		right: 'delete',                // direito exigido para ver o Desligar
@@ -365,7 +372,9 @@ O gadget expõe `window.ronda` e dispara o hook `ronda.ready` com ele.
 		id: 'exemplo',
 		label: 'Exemplo',
 		title: 'Dica do botão',
-		order: 50,                      // posição na barra
+		order: 50,                      // posição na barra (padrão; o usuário pode mudar em Preferências › Barra)
+		// key: 'exemplo',              // chave nas preferências da barra, se o id se repetir (padrão: id)
+		// rights: [ 'rollback' ],      // basta um destes direitos para o botão aparecer em Preferências › Barra
 		isAvailable: function ( ctx ) {
 			return ctx.type === 'diff' && ronda.can( 'rollback' );
 		},
