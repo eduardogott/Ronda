@@ -30,7 +30,7 @@
 var uid = 0,
 	api = new mw.Api( { parameters: { formatversion: 2 } } ),
 	ronda = window.ronda = {
-		version: '0.7.24',
+		version: '0.7.25',
 		api: api,
 		modules: [],
 		ctx: null,
@@ -83,6 +83,10 @@ var uid = 0,
 			move: {
 				// Eliminação do destino antes de mover; $1 = página que será movida para lá
 				deleteReason: '[[WP:ER|ER]] R2: eliminado para permitir a moção de [[$1]]'
+			},
+			// Filas › Filtro de abusos: números dos filtros mostrados ([] = todos)
+			abuseLog: {
+				filters: []
 			},
 			revert: {
 				// $1 = autor da versão restaurada, $2 = usuário revertido, $3 = número da versão, $4 = motivo
@@ -1515,6 +1519,8 @@ ronda.PREFS = [
 	[ 'revert.links.contribs', ronda.msg( 'core-links-rapidos-nas-contribuicoes' ), 'check' ],
 	[ 'revert.links.recentchanges', ronda.msg( 'core-links-rapidos-nas-mudancas-recentes' ), 'check' ],
 	[ 'revert.links.watchlist', ronda.msg( 'core-links-rapidos-nas-paginas-vigiadas' ), 'check' ],
+	{ section: 'Filas' },
+	[ 'abuseLog.filters', ronda.msg( 'core-fila-abusos-filtros' ), 'list' ],
 	{ section: 'Avisos' },
 	[ 'warnings.window', ronda.msg( 'core-dias-considerados-para-sugerir-o-nivel' ), 'number' ],
 	[ 'warnings.marker', ronda.msg( 'core-deixar-marca-oculta-depois-de-cada' ), 'check' ],
@@ -2140,10 +2146,7 @@ ronda.REPO_URL = 'https://github.com/LittSun/Ronda';
  * por versão, na faixa que se abre sozinha). Atualize junto com ronda.version.
  */
 ronda.news = [
-	'Propor eliminação: um botão só para rápida, semirrápida e consenso, com o atalho Detectar VDA',
-	'Prévia opcional em Manutenção, Esboço, Redirecionar e nas propostas de eliminação',
-	'Informações avisa quando a página é recriação de uma já eliminada, mostra artigos de título parecido e detalha páginas eliminadas',
-	'Filas: prévia da edição ao deixar o mouse sobre ela; novo tema Pregão'
+	'Filas: Filtro de abusos, com a escolha dos filtros em Preferências › Filas'
 ];
 
 /** Grava uma opção de usuário (também na simulação, como as preferências) */

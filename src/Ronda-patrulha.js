@@ -2312,11 +2312,35 @@ var MAX = 10,
 				return { list: 'recentchanges', rctype: 'edit', rcnamespace: 0, rcshow: '!patrolled|oresreview',
 					rcprop: 'user|comment|title|sizes|ids|oresscores', rclimit: 50 };
 			}, key: 'recentchanges', link: 'revid', scores: true, empty: ronda.msg( 'patrulha-nenhuma-edicao-para-patrulhar-ou-desfazer' ) },
+		// Filtro de abusos: os números dos filtros (abuseLog.filters) ficam nas preferências
+		{ id: 'FA', label: ronda.msg( 'patrulha-fila-abusos' ), title: ronda.msg( 'patrulha-fila-abusos-dica' ), right: 'abusefilter-log', params: function () {
+			var ids = abuseFilters();
+
+			return $.extend( { list: 'abuselog', afllimit: 200, aflprop: 'ids|filter|user|title|action|result|timestamp|revid' },
+				ids.length ? { aflfilter: ids.join( '|' ) } : {} );
+		}, pick: savedAbuseHits, note: function ( item ) {
+			var $note = $( '<span class="ronda-feed-muted"></span>' );
+
+			item.filters.forEach( function ( f, i ) {
+				$note.append( i ? ', ' : '', $( '<a></a>' ).attr( 'href', mw.util.getUrl( 'Special:AbuseLog/' + f.log ) )
+					.text( ronda.msg( 'patrulha-fila-abusos-filtro', f.id ) ).attr( 'title', f.name || '' ) );
+			} );
+			return $note;
+		}, key: 'abuselog', link: 'revid', sizes: false, empty: ronda.msg( 'patrulha-fila-abusos-vazia' ) },
 		{ id: 'ER', label: ronda.msg( 'patrulha-eliminacao-rapida' ), title: ronda.msg( 'patrulha-paginas-marcadas-para-eliminacao-rapida' ), params: function () {
 			return { list: 'categorymembers', cmtitle: 'Categoria:!Páginas para eliminação rápida', cmlimit: MAX };
 		}, key: 'categorymembers', link: 'page', empty: ronda.msg( 'patrulha-nenhuma-pagina-marcada-para-eliminacao-rapida' ) }
 	],
 	runId = 0;
+
+/** Números dos filtros da fila Filtro de abusos (preferências: abuseLog.filters); vazio = todos */
+function abuseFilters() {
+	var ids = ( ronda.config.abuseLog || {} ).filters;
+
+	return ( Array.isArray( ids ) ? ids : String( ids || '' ).split( /[,\s|]+/ ) ).map( Number ).filter( function ( n ) {
+		return n > 0 && Math.floor( n ) === n;
+	} );
+}
 
 /* ---------------- Funções puras ---------------- */
 
@@ -2349,6 +2373,36 @@ function sizeDiff( item ) {
 }
 
 ronda.lists = { pickSuspects: pickSuspects, sizeDiff: sizeDiff, prob: prob };
+
+/**
+ * Filtro de abusos: só as ocorrências cuja edição foi gravada (com revid); as
+ * impedidas, as que só avisaram (e não foram salvas) e as que não são edições ficam
+ * de fora. Uma linha por edição, com todos os filtros que ela disparou.
+ * @param {Object[]} list list=abuselog, da mais recente para a mais antiga
+ * @return {Object[]} { revid, title, user, timestamp, filters: [ { id, name, log } ] }
+ */
+function savedAbuseHits( list ) {
+	var byRev = {},
+		out = [];
+
+	list.forEach( function ( e ) {
+		var hit;
+
+		if ( !e.revid ) {
+			return;
+		}
+		hit = byRev[ e.revid ];
+		if ( !hit ) {
+			hit = byRev[ e.revid ] = { revid: e.revid, title: e.title, user: e.user, timestamp: e.timestamp, filters: [] };
+			out.push( hit );
+		}
+		hit.filters.push( { id: e.filter_id, name: e.filter, log: e.id } );
+	} );
+	return out.slice( 0, MAX );
+}
+
+ronda.lists.savedAbuseHits = savedAbuseHits;
+ronda.lists.abuseFilters = abuseFilters;
 
 /* ---------------- Interface ---------------- */
 
@@ -2443,19 +2497,28 @@ function render( $out, def, list ) {
 			$li = $( '<li></li>' ).append( $link ),
 			dano = def.scores ? prob( item, 'damaging' ) : null,
 			fe = def.scores ? prob( item, 'goodfaith' ) : null,
-			d, n, comment;
+			d, n, comment, note;
 
 		attachHover( $link, item, def );
 
 		if ( def.link !== 'page' ) {
-			d = sizeDiff( item );
-			n = Number( d );
-			$li.append( ' ', $( '<span></span>' )
-				.addClass( n > 0 ? 'ronda-ok' : n < 0 ? 'ronda-bad' : 'ronda-feed-muted' )
-				.toggleClass( 'ronda-feed-big', Math.abs( n ) >= 500 )
-				.text( '(' + d + ')' ) );
+			// Listas sem tamanho (def.sizes === false) não mostram a diferença
+			if ( def.sizes !== false ) {
+				d = sizeDiff( item );
+				n = Number( d );
+				$li.append( ' ', $( '<span></span>' )
+					.addClass( n > 0 ? 'ronda-ok' : n < 0 ? 'ronda-bad' : 'ronda-feed-muted' )
+					.toggleClass( 'ronda-feed-big', Math.abs( n ) >= 500 )
+					.text( '(' + d + ')' ) );
+			}
 			if ( item.user ) {
 				$li.append( sep(), $( '<a></a>' ).attr( 'href', mw.util.getUrl( 'Special:Contributions/' + item.user ) ).text( item.user ) );
+			}
+			// Informação própria da fila (def.note: texto ou jQuery)
+			note = def.note ? def.note( item ) : null;
+			if ( note ) {
+				$li.append( sep(), typeof note === 'string'
+					? $( '<span class="ronda-feed-muted"></span>' ).text( note ) : note );
 			}
 			if ( dano !== null ) {
 				$li.append( sep(), $( '<span class="ronda-bad"></span>' ).text( 'dano ' + pct( dano ) ) );
@@ -2481,10 +2544,13 @@ function load( def, $out ) {
 	ronda.api.get( $.extend( { action: 'query' }, def.params() ) ).then( function ( data ) {
 		var list = ( data.query && data.query[ def.key ] ) || [];
 
+		// def.pick: filtro ou consulta extra da fila; devolve a lista ou uma promessa dela
+		return def.pick ? def.pick( list ) : def.scores ? pickSuspects( list ) : list;
+	} ).then( function ( list ) {
 		if ( id !== runId ) {
 			return;
 		}
-		render( $out, def, def.scores ? pickSuspects( list ) : list );
+		render( $out, def, list );
 	}, function () {
 		if ( id === runId ) {
 			$out.text( ronda.msg( 'patrulha-nao-foi-possivel-obter-a-lista', def.label ) );
