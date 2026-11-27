@@ -5,6 +5,7 @@ Esquema: `0.MENOR.CORREÇÃO` até a versão 1.0, que será a primeira publicada
 
 ## 0.7.25 — 27/11/2026
 - **Sessão expirada**: todo pedido à API leva `assert: 'user'`. Se você sair da conta em outra aba ou a sessão vencer, nenhuma edição, aviso ou reversão é gravada deslogada (como IP ou conta temporária); o Ronda avisa para entrar de novo e repetir a ação.
+- **Vigilância por tempo determinado**: em *Preferências › Vigilância* (seção nova, que também recebe a opção "Páginas editadas"), cada tipo de ação tem o seu prazo: reversões, avisos e notificações, marcações, propostas de eliminação, pedidos e Mover/Restaurar/Desligar (sem prazo, 1 semana, 2 semanas, 1 mês, 3 ou 6 meses). Usa o `watchlistexpiry` da API. Uma página que já é vigiada sem prazo, ou por mais tempo, continua como está. O padrão é sem prazo, como antes.
 
 ## 0.7.24 — 26/11/2026
 - **Propor eliminação**: um botão só no lugar de ER, ESR e Consenso. O diálogo mostra os tipos que valem para a página, cada um com uma frase de explicação; ao continuar, abre o formulário de sempre do tipo escolhido.
