@@ -207,6 +207,7 @@ Portado do "Listar" do FastButtons. Mostra até 10 páginas de cada lista, uma p
 - **Mudanças recentes**: edições não autopatrulhadas no domínio principal;
 - **Páginas novas**: páginas novas não patrulhadas (sem redirecionamentos), abrindo com o link de patrulha;
 - **Edições a revisar**: uma consulta a `list=recentchanges` com `rcshow=!patrolled|oresreview` e `rcprop=oresscores` (extensão ORES da wiki, mesmo limite dos filtros de Mudanças recentes); as de provável má-fé (*goodfaith* < 50%) vêm primeiro e, em cada grupo, da mais danosa para a menos;
+- **Páginas novas de contas novas**: até 100 páginas novas no domínio principal, sem redirecionamentos (com o direito `patrol`, só as não patrulhadas), e uma consulta `list=users` (`registration|editcount`) para até 50 autores. Ficam as de contas registradas há até `newAccounts.days` dias e com até `newAccounts.edits` edições (padrão 30 e 100) e as de IPs; contas sem data de registro (muito antigas) ficam de fora (`ronda.lists.newAccountPages`). Cada linha mostra a idade da conta e as edições.
 - **Eliminação rápida**: páginas em Categoria:!Páginas para eliminação rápida.
 
 ### #R, Esboço e Fusão
@@ -273,6 +274,10 @@ window.rondaConfig = {
 	},
 	move: {
 		deleteReason: '[[WP:ER|ER]] R2: eliminado para permitir a moção de [[$1]]'  // $1 = página movida
+	},
+	newAccounts: {
+		days: 30,                       // Filas › Páginas novas de contas novas: conta criada há até N dias
+		edits: 100                      // … e com até N edições
 	},
 	revert: {
 		// $1 = autor da versão restaurada, $2 = usuário revertido, $3 = versão, $4 = motivo
