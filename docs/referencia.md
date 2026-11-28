@@ -207,6 +207,7 @@ Portado do "Listar" do FastButtons. Mostra até 10 páginas de cada lista, uma p
 - **Mudanças recentes**: edições não autopatrulhadas no domínio principal;
 - **Páginas novas**: páginas novas não patrulhadas (sem redirecionamentos), abrindo com o link de patrulha;
 - **Edições a revisar**: uma consulta a `list=recentchanges` com `rcshow=!patrolled|oresreview` e `rcprop=oresscores` (extensão ORES da wiki, mesmo limite dos filtros de Mudanças recentes); as de provável má-fé (*goodfaith* < 50%) vêm primeiro e, em cada grupo, da mais danosa para a menos;
+- **Páginas novas pequenas**: até 500 páginas novas no domínio principal, sem redirecionamentos (com o direito `patrol`, só as não patrulhadas), das quais ficam as com menos de `smallPages.bytes` bytes (padrão 1000; `ronda.lists.smallNewPages`). Abrem com o link de patrulha.
 - **Eliminação rápida**: páginas em Categoria:!Páginas para eliminação rápida.
 
 ### #R, Esboço e Fusão
@@ -273,6 +274,9 @@ window.rondaConfig = {
 	},
 	move: {
 		deleteReason: '[[WP:ER|ER]] R2: eliminado para permitir a moção de [[$1]]'  // $1 = página movida
+	},
+	smallPages: {
+		bytes: 1000                     // Filas › Páginas novas pequenas: menos de N bytes
 	},
 	revert: {
 		// $1 = autor da versão restaurada, $2 = usuário revertido, $3 = versão, $4 = motivo
