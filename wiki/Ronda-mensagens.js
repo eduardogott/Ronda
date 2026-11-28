@@ -143,6 +143,8 @@ window.rondaMessages = {
 	'patrulha-marcar-a-edicao-como-patrulhada': 'Marcar a edição como patrulhada',
 	'patrulha-avisos-opcional': 'Avisos (opcional)',
 	'patrulha-avisos': 'Avisos',
+	'patrulha-ja-notificado': 'já notificado',
+	'patrulha-ja-notificado-dica': 'o usuário já está em $1',
 	'patrulha-favoritos': 'Favoritos',
 	'patrulha-adicionar-aos-favoritos': 'Adicionar aos favoritos (o aviso passa a aparecer no topo)',
 	'patrulha-remover-dos-favoritos': 'Remover dos favoritos',
@@ -322,7 +324,8 @@ window.rondaMessages = {
 
 	'paginas-info-recriacao': 'Recriação',
 	'paginas-info-recriada': 'recriada: já foi eliminada em $1',
-	'paginas-info-recriada-curto': 'Recriação de página eliminada',
+	'paginas-info-recriada-alerta': 'recriação ainda não patrulhada: a página já foi eliminada em $1',
+	'paginas-info-recriada-curto': 'Recriação de página eliminada, ainda não patrulhada',
 	'paginas-info-recriada-proteger': 'se for eliminada de novo, considere proteger contra criação',
 	'paginas-info-parecidas': 'Parecidas',
 	'paginas-info-fundir': 'fundir',

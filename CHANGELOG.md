@@ -3,7 +3,7 @@
 O número da versão fica em `ronda.version` (em `src/Ronda-core.js`) e no `package.json`, e aparece na dica do nome "Ronda" na barra.
 Esquema: `0.MENOR.CORREÇÃO` até a versão 1.0, que será a primeira publicada como gadget. Veja como subir a versão em [docs/desenvolvimento.md](docs/desenvolvimento.md#versões).
 
-## 0.7.25 — 27/11/2026
+## 0.9.0 — 28/11/2026
 - **Sessão expirada**: todo pedido à API leva `assert: 'user'`. Se você sair da conta em outra aba ou a sessão vencer, nenhuma edição, aviso ou reversão é gravada deslogada (como IP ou conta temporária); o Ronda avisa para entrar de novo e repetir a ação.
 - **Vigilância por tempo determinado**: em *Preferências › Vigilância* (seção nova, que também recebe a opção "Páginas editadas"), cada tipo de ação tem o seu prazo: reversões, avisos e notificações, marcações, propostas de eliminação, pedidos e Mover/Restaurar/Desligar (sem prazo, 1 semana, 2 semanas, 1 mês, 3 ou 6 meses). Usa o `watchlistexpiry` da API. Uma página que já é vigiada sem prazo, ou por mais tempo, continua como está. O padrão é sem prazo, como antes.
 - **Eliminação rápida em artigo antigo**: o formulário mostra no topo um alerta quando o artigo existe há pelo menos um ano ou tem pelo menos três interwikis, com a data de criação, a idade, o número de interwikis e o link para o histórico, lembrando que, se o problema for vandalismo ou uma edição recente, o melhor costuma ser restaurar uma versão anterior. Os dois limites ficam na seção nova *Preferências › Eliminação rápida* (0 desliga cada critério). A consulta é feita com o formulário já aberto, sem atrasá-lo.
@@ -13,6 +13,16 @@ Esquema: `0.MENOR.CORREÇÃO` até a versão 1.0, que será a primeira publicada
 - **Filas › Páginas novas pequenas**: páginas novas no domínio principal, sem os redirecionamentos, com menos de 1000 bytes; para quem pode patrulhar, só as ainda não patrulhadas. O tamanho fica em *Preferências › Filas*.
 - **Filas › Páginas novas de contas novas**: páginas novas no domínio principal criadas por contas registradas há até 30 dias e com até 100 edições, com a idade da conta e o número de edições em cada linha; para quem pode patrulhar, só as ainda não patrulhadas. Os dois limites ficam em *Preferências › Filas*.
 - **Filas › Páginas novas sem `<ref>`**: páginas novas no domínio principal cujo texto atual não tem nenhuma tag `<ref>`, sem as eliminadas, as que viraram redirecionamento e as já marcadas para eliminação; para quem pode patrulhar, só as ainda não patrulhadas.
+
+## 0.8.0 — 27/11/2026
+- **Avisar** e **Reverter**: se a discussão do usuário está na [[:Categoria:!Usuários com nomes impróprios notificados]], os avisos do grupo Nome impróprio aparecem esmaecidos, com "já notificado" no rótulo e a categoria na dica; continuam selecionáveis, para renotificar se for preciso. A verificação vai na mesma consulta que já carregava a discussão. Outras categorias podem ser acrescentadas em `ronda.catalog.notifiedCategories`, indicando os grupos de avisos que cada uma afeta.
+
+## 0.7.25 — 27/11/2026
+- **Informações › Recriação**: o selo **!** no botão Informações só aparece quando a recriação ainda não foi patrulhada (para quem não vê a patrulha, quando foi recriada nos últimos 30 dias). O painel repete o selo na linha Recriação e diz o motivo, também na dica do botão; recriações antigas continuam listadas, sem destaque. Restauros no registro não são mais tomados por eliminações.
+- **Informações › Ligações**: "órfã" e os afluentes do domínio principal só para artigos.
+- **Semirrápida**: assunto **Organização**, com `{{ESR-organização}}` (justificativa no parâmetro 2).
+- **Temas**: o texto dos botões das janelas segue a cor do botão; a regra da wiki que pinta de branco o texto dos botões azuis deixava o Salvar ilegível em temas claros, como o Retrô listrado.
+- Nota sobre a numeração: da 0.7.1 à 0.7.24, várias versões com funções novas saíram como correção. A partir daqui vale a regra de [docs/desenvolvimento.md](docs/desenvolvimento.md#versões); a próxima função nova abre a 0.8.0.
 
 ## 0.7.24 — 26/11/2026
 - **Propor eliminação**: um botão só no lugar de ER, ESR e Consenso. O diálogo mostra os tipos que valem para a página, cada um com uma frase de explicação; ao continuar, abre o formulário de sempre do tipo escolhido.

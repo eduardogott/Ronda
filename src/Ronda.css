@@ -276,6 +276,7 @@ html:not( .ronda-tema-original ) #ronda-toolbar .ronda-welcome {
 }
 
 /* Informações: alerta de recriação no botão */
+#ronda-toolbar .ronda-alert-badge,
 #ronda-toolbar .ronda-btn-alert.ui-button .ui-button-text::after {
 	content: '!';
 	display: inline-block;
@@ -287,6 +288,10 @@ html:not( .ronda-tema-original ) #ronda-toolbar .ronda-welcome {
 	color: var( --color-inverted-fixed, #fff );
 	background: var( --background-color-error, #d73333 );
 	border-radius: 999px;
+}
+
+#ronda-toolbar .ronda-alert-badge {
+	margin: 0 0.35em 0 0;
 }
 
 /* Propor eliminação: escolha do tipo */
@@ -1147,4 +1152,13 @@ html.skin-theme-clientpref-night .ronda-menu.ui-menu .ui-menu-item a.ui-state-ho
 		border-color: var( --border-color-base, #72777d );
 		color: var( --color-emphasized, #f8f9fa );
 	}
+}
+
+/* Avisos de que o usuário já foi notificado (categoria na discussão): esmaecidos, ainda selecionáveis */
+.ronda-dialog .ronda-warn-done > label {
+	opacity: 0.55;
+}
+
+.ronda-dialog .ronda-warn-done.ronda-tag-open > label {
+	opacity: 1;
 }

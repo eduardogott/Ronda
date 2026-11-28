@@ -16,7 +16,7 @@
 var uid = 0,
 	api = new mw.Api( { parameters: { formatversion: 2 } } ),
 	ronda = window.ronda = {
-		version: '0.7.24',
+		version: '0.8.0',
 		api: api,
 		modules: [],
 		ctx: null,
@@ -1774,10 +1774,7 @@ ronda.CHANGELOG_PAGE = 'Usuário:Little Sunshine/Ronda/Changelog';
 ronda.REPO_URL = 'https://github.com/LittSun/Ronda';
 
 ronda.news = [
-	'Propor eliminação: um botão só para rápida, semirrápida e consenso, com o atalho Detectar VDA',
-	'Prévia opcional em Manutenção, Esboço, Redirecionar e nas propostas de eliminação',
-	'Informações avisa quando a página é recriação de uma já eliminada, mostra artigos de título parecido e detalha páginas eliminadas',
-	'Filas: prévia da edição ao deixar o mouse sobre ela; novo tema Pregão'
+	'Avisar e Reverter: os avisos de nome impróprio ficam esmaecidos, com "já notificado", quando o usuário já foi notificado'
 ];
 
 function saveOption( name, value ) {
