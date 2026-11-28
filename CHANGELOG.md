@@ -3,6 +3,9 @@
 O número da versão fica em `ronda.version` (em `src/Ronda-core.js`) e no `package.json`, e aparece na dica do nome "Ronda" na barra.
 Esquema: `0.MENOR.CORREÇÃO` até a versão 1.0, que será a primeira publicada como gadget. Veja como subir a versão em [docs/desenvolvimento.md](docs/desenvolvimento.md#versões).
 
+## 0.9.0 — 28/11/2026
+- **Eliminação rápida em artigo antigo**: o formulário mostra no topo um alerta quando o artigo existe há pelo menos um ano ou tem pelo menos três interwikis, com a data de criação, a idade, o número de interwikis e o link para o histórico, lembrando que, se o problema for vandalismo ou uma edição recente, o melhor costuma ser restaurar uma versão anterior. Os dois limites ficam na seção nova *Preferências › Eliminação rápida* (0 desliga cada critério). A consulta é feita com o formulário já aberto, sem atrasá-lo.
+
 ## 0.8.0 — 27/11/2026
 - **Avisar** e **Reverter**: se a discussão do usuário está na [[:Categoria:!Usuários com nomes impróprios notificados]], os avisos do grupo Nome impróprio aparecem esmaecidos, com "já notificado" no rótulo e a categoria na dica; continuam selecionáveis, para renotificar se for preciso. A verificação vai na mesma consulta que já carregava a discussão. Outras categorias podem ser acrescentadas em `ronda.catalog.notifiedCategories`, indicando os grupos de avisos que cada uma afeta.
 
