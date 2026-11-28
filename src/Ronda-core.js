@@ -30,7 +30,7 @@
 var uid = 0,
 	api = new mw.Api( { parameters: { formatversion: 2 } } ),
 	ronda = window.ronda = {
-		version: '0.8.0',
+		version: '0.9.0',
 		api: api,
 		modules: [],
 		ctx: null,
@@ -2140,7 +2140,7 @@ ronda.REPO_URL = 'https://github.com/LittSun/Ronda';
  * por versão, na faixa que se abre sozinha). Atualize junto com ronda.version.
  */
 ronda.news = [
-	'Avisar e Reverter: os avisos de nome impróprio ficam esmaecidos, com "já notificado", quando o usuário já foi notificado'
+	'Filas: Páginas novas sem <ref>, para achar artigos novos sem notas'
 ];
 
 /** Grava uma opção de usuário (também na simulação, como as preferências) */

@@ -207,6 +207,7 @@ Portado do "Listar" do FastButtons. Mostra até 10 páginas de cada lista, uma p
 - **Mudanças recentes**: edições não autopatrulhadas no domínio principal;
 - **Páginas novas**: páginas novas não patrulhadas (sem redirecionamentos), abrindo com o link de patrulha;
 - **Edições a revisar**: uma consulta a `list=recentchanges` com `rcshow=!patrolled|oresreview` e `rcprop=oresscores` (extensão ORES da wiki, mesmo limite dos filtros de Mudanças recentes); as de provável má-fé (*goodfaith* < 50%) vêm primeiro e, em cada grupo, da mais danosa para a menos;
+- **Páginas novas sem `<ref>`**: até 50 páginas novas no domínio principal, sem redirecionamentos (com o direito `patrol`, só as não patrulhadas), e uma consulta com o texto atual de todas (`prop=revisions`, `rvprop=content`). Ficam as que não têm nenhuma tag `<ref>` fora de comentários (`ronda.lists.hasRefTag` e `withoutRefs`), sem as eliminadas, as que viraram redirecionamento e as marcadas para eliminação.
 - **Eliminação rápida**: páginas em Categoria:!Páginas para eliminação rápida.
 
 ### #R, Esboço e Fusão
