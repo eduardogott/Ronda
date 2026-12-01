@@ -3,6 +3,13 @@
 O número da versão fica em `ronda.version` (em `src/Ronda-core.js`) e no `package.json`, e aparece na dica do nome "Ronda" na barra.
 Esquema: `0.MENOR.CORREÇÃO` até a versão 1.0, que será a primeira publicada como gadget. Veja como subir a versão em [docs/desenvolvimento.md](docs/desenvolvimento.md#versões).
 
+## 0.7.25 — 01/12/2026
+- **Integração com o [Atalaia](https://github.com/eduardogott/Atalaia)**, a patrulha de mudanças recentes em tempo real (no estilo do Huggle e do RTRC). Cada ferramenta continua funcionando sozinha; com as duas instaladas:
+  - a barra do Ronda ganha o botão **Atalaia**, que abre a fila de edições numa faixa logo abaixo da barra, em qualquer página;
+  - na tela do Atalaia (Especial:Página em branco/Atalaia), os botões do Ronda funcionam para a edição em análise (página, versões e usuário, como num diff): como ícones na barra do Atalaia, escolhidos e ordenados lá, ou com a própria barra do Ronda;
+  - o Avisar do Ronda pode substituir o diálogo de avisos do Atalaia. Os níveis de aviso são reconhecidos entre as duas ferramentas, que usam os mesmos resumos e a mesma marca oculta.
+- Para desenvolvedores: `ronda.mountToolbar( $container, ctx )` monta a barra dentro de outra ferramenta, para o contexto de `ronda.contextFor( { page, ns, oldId, newId, user } )`; `ronda.useContext( ctx )` troca o contexto dos módulos; um módulo registrado depois que a barra ficou pronta aparece sem recarregar a página (`ronda.refreshToolbar()`). Em `ronda.HOST_PAGES` (hoje, Especial:Página em branco/Atalaia) a barra não vai para o topo.
+
 ## 0.7.24 — 26/11/2026
 - **Propor eliminação**: um botão só no lugar de ER, ESR e Consenso. O diálogo mostra os tipos que valem para a página, cada um com uma frase de explicação; ao continuar, abre o formulário de sempre do tipo escolhido.
 - **Prévia** opcional, como a dos avisos, em Manutenção, Esboço, Redirecionar e nas propostas rápida e semirrápida: mostra o diff do que vai mudar na página, sem gravar nada.

@@ -226,6 +226,12 @@ Os dez pedidos do FastButtons (vandalismo, desproteção, edição, histórico, 
 No formulário de edição de discussões e do domínio Wikipédia, insere `{{subst:Não assinou|usuário|data}}` no cursor e acrescenta o resumo.
 
 
+### Integração com o Atalaia
+O [Atalaia](https://github.com/eduardogott/Atalaia) (patrulha de mudanças recentes em tempo real) usa o Ronda quando ele está instalado; nenhum dos dois depende do outro.
+- **Botão Atalaia**: o carregador do Atalaia registra o módulo `atalaia` no hook `ronda.ready`. Como a barra já está montada nesse momento, `ronda.registerModule` a remonta (`ronda.refreshToolbar()`), sem tocar no nome, nos selos e nos painéis. O módulo abre a fila numa faixa (`ronda.ui.togglePanel`).
+- **Barra dentro do Atalaia**: em `Especial:Página em branco/Atalaia` (lista `ronda.HOST_PAGES`) a barra não é montada no topo. O Atalaia chama `ronda.mountToolbar( $container, ronda.contextFor( { page, ns, oldId, newId, user } ) )` para cada edição em análise: os módulos veem um contexto de diff daquela página e daquele usuário. No modo de ícones do Atalaia, a barra fica montada mas escondida, só para receber os painéis (Informações, Filas…).
+- **Avisos**: o Atalaia tem um catálogo menor, com os mesmos ids, resumos e marcas ocultas (`<!-- ronda-aviso:… -->`), e pode abrir o Avisar do Ronda (`ctx.preselect`) no lugar do diálogo dele.
+
 ## Mensagens de interface
 
 Os textos da interface ficam em `src/Ronda-mensagens.js`, num objeto `chave: texto` agrupado pelo arquivo que os usa (prefixos `core-`, `patrulha-`, `paginas-`, `admin-`). O código nunca escreve um texto de interface direto: chama `ronda.msg( 'chave', parâmetros… )`. **Mensagens novas entram nesse arquivo.**
@@ -408,3 +414,7 @@ O gadget expõe `window.ronda` e dispara o hook `ronda.ready` com ele.
 | `ronda.withCatalogRules( domínios, grupos )` | Aplica `ronda.catalog.deletionReasons` a um menu de motivos |
 | `ronda.unlinkNamespaces( ctx )` | Domínios do Desligar para a página |
 | `ronda.batch` | Funções puras do Lote (lista de títulos, junção de menus de motivos, filtros) |
+| `ronda.contextFor( { page, ns, oldId, newId, user } )` | Contexto de diff para uma edição de qualquer página |
+| `ronda.mountToolbar( $container, ctx )` / `ronda.useContext( ctx )` | Monta a barra dentro de outra ferramenta / troca o contexto dos módulos |
+| `ronda.refreshToolbar()` | Remonta os botões (chamado sozinho por `registerModule` depois que a barra ficou pronta) |
+| `ronda.HOST_PAGES` / `ronda.isHostPage()` | Subpáginas de Especial:Página em branco em que a barra é montada por outra ferramenta |
