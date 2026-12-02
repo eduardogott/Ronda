@@ -2157,13 +2157,56 @@ ronda.undo = {
 	}
 };
 
-/** Toda edição bem-sucedida pela API entra no grupo de Desfazer */
+/**
+ * Toda edição bem-sucedida pela API entra no grupo de Desfazer. Edições e reversões
+ * gravadas também disparam o hook ronda.saved, para outras ferramentas (o Atalaia
+ * conta na sessão dele o que foi feito pelos botões do Ronda):
+ *   { action: 'edit' | 'rollback', title, newrevid, oldrevid, summary, undo, user, created, undoing }
+ */
 ( function () {
 	var post = api.postWithToken;
+
+	function saved( params, res ) {
+		var e = res && res.edit,
+			r = res && res.rollback,
+			d = null;
+
+		if ( params.action === 'edit' && e && e.result === 'Success' && !e.nochange ) {
+			d = {
+				action: 'edit',
+				title: e.title || params.title,
+				newrevid: e.newrevid || null,
+				oldrevid: e.oldrevid || null,
+				undo: params.undo || null,
+				created: e[ 'new' ] === true || e[ 'new' ] === ''
+			};
+		} else if ( params.action === 'rollback' && r ) {
+			d = {
+				action: 'rollback',
+				title: r.title || params.title,
+				newrevid: r.revid || null,
+				oldrevid: r.last_revid || null,
+				undo: null,
+				created: false
+			};
+		}
+		if ( d ) {
+			mw.hook( 'ronda.saved' ).fire( $.extend( d, {
+				summary: params.summary || '',
+				user: params.user || null,
+				undoing: undoPaused
+			} ) );
+		}
+	}
 
 	api.postWithToken = function ( type, params ) {
 		var req = post.apply( this, arguments );
 
+		if ( params && ( params.action === 'edit' || params.action === 'rollback' ) ) {
+			req.then( function ( res ) {
+				saved( params, res );
+			} );
+		}
 		if ( !undoPaused && params && params.action === 'edit' ) {
 			req.then( function ( res ) {
 				var e = res && res.edit;

@@ -230,6 +230,7 @@ No formulário de edição de discussões e do domínio Wikipédia, insere `{{su
 O [Atalaia](https://github.com/eduardogott/Atalaia) (patrulha de mudanças recentes em tempo real) usa o Ronda quando ele está instalado; nenhum dos dois depende do outro.
 - **Botão Atalaia**: o carregador do Atalaia registra o módulo `atalaia` no hook `ronda.ready`. Como a barra já está montada nesse momento, `ronda.registerModule` a remonta (`ronda.refreshToolbar()`), sem tocar no nome, nos selos e nos painéis. O módulo abre a fila numa faixa (`ronda.ui.togglePanel`).
 - **Barra dentro do Atalaia**: em `Especial:Página em branco/Atalaia` (lista `ronda.HOST_PAGES`) a barra não é montada no topo. O Atalaia chama `ronda.mountToolbar( $container, ronda.contextFor( { page, ns, oldId, newId, user } ) )` para cada edição em análise: os módulos veem um contexto de diff daquela página e daquele usuário. No modo de ícones do Atalaia, a barra fica montada mas escondida, só para receber os painéis (Informações, Filas…).
+- **O que foi gravado**: toda edição ou reversão bem-sucedida pela API do Ronda dispara o hook `ronda.saved` com `{ action: 'edit' | 'rollback', title, newrevid, oldrevid, summary, undo, user, created, undoing }` (`undoing`: gravada pelo Desfazer do próprio Ronda). O Atalaia o usa para contar na sessão, nas estatísticas e na sugestão de proteção o que foi feito pelos botões do Ronda na tela dele.
 - **Avisos**: o Atalaia tem um catálogo menor, com os mesmos ids, resumos e marcas ocultas (`<!-- ronda-aviso:… -->`), e pode abrir o Avisar do Ronda (`ctx.preselect`) no lugar do diálogo dele.
 
 ## Mensagens de interface
@@ -361,7 +362,7 @@ Para atualizar os motivos, use o botão ⟳ ao lado do menu. Para atualizar os n
 
 ## Para desenvolvedores
 
-O gadget expõe `window.ronda` e dispara o hook `ronda.ready` com ele.
+O gadget expõe `window.ronda` e dispara o hook `ronda.ready` com ele, e `ronda.saved` a cada edição ou reversão gravada (veja [Integração com o Atalaia](#integração-com-o-atalaia)).
 
 ### Criar um módulo
 

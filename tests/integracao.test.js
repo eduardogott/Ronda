@@ -99,3 +99,32 @@ test( 'página hospedeira: Especial:Página em branco/Atalaia', () => {
 	// Sem contêiner montado, a atualização não põe a barra no topo
 	assert.strictEqual( ronda.refreshToolbar(), null );
 } );
+
+test( 'ronda.saved: edições e reversões gravadas avisam outras ferramentas', async () => {
+	const { ronda, window: w, esperar } = criar( {
+		rights: [ 'edit', 'rollback' ],
+		onPost: ( p ) => p.action === 'rollback' ?
+			{ rollback: { title: p.title, revid: 21, last_revid: 20 } } :
+			p.action === 'edit' ? { edit: { result: 'Success', title: p.title, newrevid: 31, oldrevid: 30 } } : undefined
+	} );
+	const vistos = [];
+
+	// O mw.hook do ambiente é mudo: um de verdade só para este teste
+	const hooks = {};
+
+	w.mw.hook = ( n ) => ( {
+		add: ( fn ) => ( hooks[ n ] = hooks[ n ] || [] ).push( fn ),
+		fire: ( ...args ) => ( hooks[ n ] || [] ).forEach( ( fn ) => fn( ...args ) )
+	} );
+	w.mw.hook( 'ronda.saved' ).add( ( d ) => vistos.push( JSON.parse( JSON.stringify( d ) ) ) );
+	await ronda.api.postWithToken( 'rollback', { action: 'rollback', title: 'Brasil', user: 'Vândalo', summary: 'Revertidas' } );
+	await ronda.api.postWithToken( 'csrf', { action: 'edit', title: 'Brasil', undo: 30, summary: 'Desfeita' } );
+	await ronda.api.postWithToken( 'csrf', { action: 'protect', title: 'Brasil' } );
+	await esperar();
+
+	assert.strictEqual( vistos.length, 2 );
+	assert.deepStrictEqual( vistos[ 0 ], { action: 'rollback', title: 'Brasil', newrevid: 21, oldrevid: 20, undo: null, created: false, summary: 'Revertidas', user: 'Vândalo', undoing: false } );
+	assert.strictEqual( vistos[ 1 ].action, 'edit' );
+	assert.strictEqual( vistos[ 1 ].undo, 30 );
+	assert.strictEqual( vistos[ 1 ].newrevid, 31 );
+} );
