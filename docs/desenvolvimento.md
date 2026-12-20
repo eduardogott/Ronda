@@ -93,7 +93,7 @@ Como o robô grava no `main` depois de cada push, rode `git pull --rebase` antes
 
 ## Publicar na wiki
 
-**Aprovação manual (recomendado):** em *Settings › Environments*, crie (ou abra) o ambiente `wiki` e marque **Required reviewers** com a sua conta. Assim, cada publicação espera um clique de aprovação na aba *Actions*. Os segredos podem ficar no repositório ou no próprio ambiente.
+**Aprovação manual (obrigatória):** a publicação só acontece no ambiente `wiki` com revisor obrigatório e restrito ao `main`; sem isso, o passo *Conferir a proteção do ambiente wiki* falha e nada é publicado. Veja [Proteções do repositório](#proteções-do-repositório). Os segredos ficam **no ambiente**, nunca no repositório: segredos do repositório chegam a qualquer workflow, de qualquer branch, sem passar pela aprovação.
 
 Além do código, o workflow publica:
 
@@ -124,7 +124,20 @@ Para uma função nova: descreva-a na subpágina do assunto (e, se for um botão
 O workflow publica as páginas que mudaram em `Usuário:Little Sunshine/Scripts/` com uma senha de robô. O carregador vai por último, para que só peça arquivos já atualizados.
 
 1. Em [Especial:BotPasswords](https://pt.wikipedia.org/wiki/Especial:BotPasswords), crie uma senha de robô (ex.: `Ronda`) com as permissões **Editar páginas existentes**, **Criar, editar e mover páginas** e **Editar o seu CSS/JSON/JavaScript de usuário**.
-2. No repositório, em *Settings › Secrets and variables › Actions*, crie os segredos `WIKI_BOT_USER` (ex.: `Little Sunshine@Ronda`) e `WIKI_BOT_PASSWORD`. Sem eles, a publicação é pulada.
+2. Em *Settings › Environments › wiki › Environment secrets*, crie os segredos `WIKI_BOT_USER` (ex.: `Little Sunshine@Ronda`) e `WIKI_BOT_PASSWORD`. Sem eles, a publicação é pulada. Se eles já existirem em *Settings › Secrets and variables › Actions* (segredos do repositório), apague-os de lá.
+
+### Proteções do repositório
+
+A senha de robô edita o JavaScript que cada pessoa que usa o Ronda executa na própria sessão, inclusive administradores: quem conseguir publicar consegue agir com a conta delas. Por isso:
+
+| Onde | O quê |
+|---|---|
+| *Settings › Environments › wiki* | **Required reviewers** com quem mantém o projeto (com duas ou mais pessoas, marque também **Prevent self-review**); **Deployment branches and tags**: *Selected branches*, só `main`; desmarque **Allow administrators to bypass** |
+| *Settings › Environments › wiki › Environment secrets* | `WIKI_BOT_USER` e `WIKI_BOT_PASSWORD` (e nenhuma cópia nos segredos do repositório) |
+| *Settings › Rules › Rulesets* (branch `main`) | Pull request com pelo menos **1 aprovação**, **Dismiss stale approvals** e a verificação **construir** obrigatória |
+| Conta `Little Sunshine` na wiki | Autenticação em dois fatores; a senha de robô só com as permissões do passo 1; troque-a se alguém deixar o projeto ou se houver suspeita de vazamento |
+
+O passo *Conferir a proteção do ambiente wiki* recusa publicar sem revisor obrigatório ou sem restrição de branches, mas não substitui as demais linhas da tabela, que só quem administra o repositório pode configurar.
 
 No computador: `WIKI_BOT_USER=… WIKI_BOT_PASSWORD=… npm run publicar` (com `DRY_RUN=true` para simular).
 
@@ -132,11 +145,19 @@ No computador: `WIKI_BOT_USER=… WIKI_BOT_PASSWORD=… npm run publicar` (com `
 
 ### Como script de usuário
 
-Acrescente ao `common.js` (no celular, ao `minerva.js`, ou ao `global.js` no Meta para valer em todos os temas):
+Acrescente ao `common.js` da pt.wiki (no celular, ao `minerva.js`):
 
 ```js
 importScript( 'Usuário:Little Sunshine/Scripts/Ronda-loader.js' );
 ```
+
+**No `global.js` do Meta, não use `importScript`**: ele pede o título ao wiki que estiver aberto, e em wikis sem o domínio "Usuário" (en, Meta, Commons…) esse título cai no domínio principal, que qualquer pessoa pode criar. Use o endereço completo da pt.wiki:
+
+```js
+mw.loader.load( '//pt.wikipedia.org/w/index.php?title=Usuário:Little_Sunshine/Scripts/Ronda-loader.js&action=raw&ctype=text/javascript' );
+```
+
+O carregador e o núcleo só rodam na pt.wiki (`wgDBname` `ptwiki`): em qualquer outro wiki não pedem nem executam nada, porque os arquivos, os temas e o "Atualizar o Ronda" usam endereços relativos ao wiki aberto.
 
 O carregador pede todos os arquivos ao mesmo tempo, executa as mensagens, o núcleo e os demais arquivos na ordem, e monta a barra quando o documento fica pronto. Um arquivo ou módulo com erro não derruba os demais.
 

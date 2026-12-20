@@ -49,6 +49,8 @@ Adicione a linha abaixo à sua [[Especial:Minha página/common.js|common.js]] ou
 importScript('Usuário:Little Sunshine/Scripts/Ronda-loader.js') // Ligação: [[Usuário:Little Sunshine/Scripts/Ronda-loader.js]]
 </syntaxhighlight>
 
+O Ronda só funciona na Wikipédia em português. Não use a linha acima no [[m:Special:MyPage/global.js|global.js]]: em outros wikis, o <code>importScript</code> procuraria a página no próprio wiki, onde qualquer pessoa pode criá-la.
+
 Salve e recarregue a página. Se a barra não aparecer, recarregue sem o cache (Ctrl+Shift+R) ou veja [[/Problemas]]. Para desinstalar, remova a linha.
 
 == Primeiros passos ==

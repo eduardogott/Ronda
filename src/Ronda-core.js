@@ -44,12 +44,23 @@ if ( window.ronda && window.ronda.version ) {
 	return;
 }
 
+/*
+ * Só na Wikipédia em português. Fora dela (gadget ou pacote copiado para outro wiki,
+ * global.js), os temas e o "Atualizar o Ronda" pediriam páginas com o mesmo título ao
+ * wiki aberto, onde ele pode cair no domínio principal, que qualquer pessoa pode criar.
+ * Os demais arquivos veem ronda.duplicate e também não fazem nada.
+ */
+if ( mw.config.get( 'wgDBname' ) !== 'ptwiki' ) {
+	window.ronda = { duplicate: true, offsite: true };
+	return;
+}
+
 var uid = 0,
 	// assert: 'user' — se a sessão expirar (saída em outra aba, cookie vencido), a API
 	// recusa o pedido em vez de gravar a edição deslogada, como IP ou conta temporária
 	api = new mw.Api( { parameters: { formatversion: 2, assert: 'user' } } ),
 	ronda = window.ronda = {
-		version: '0.18.7',
+		version: '0.18.8',
 		api: api,
 		modules: [],
 		ctx: null,

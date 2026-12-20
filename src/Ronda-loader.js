@@ -4,6 +4,9 @@
  * No common.js:
  *   mw.loader.load( '//pt.wikipedia.org/w/index.php?title=Usuário:Little_Sunshine/Scripts/Ronda-loader.js&action=raw&ctype=text/javascript' );
  *
+ * Só roda na Wikipédia em português (wgDBname 'ptwiki'); em qualquer outro wiki não
+ * pede nem executa nada.
+ *
  * Pede explicitamente cada arquivo da lista abaixo, todos de uma vez. Quando
  * todos chegam, executa o núcleo e, em seguida, os assistentes, na ordem da
  * lista (os assistentes se registram no núcleo). Um assistente com erro não
@@ -16,7 +19,8 @@
 ( function () {
 'use strict';
 
-var BASE = 'Usuário:Little Sunshine/Scripts/',
+var HOME_WIKI = 'ptwiki',
+	BASE = 'Usuário:Little Sunshine/Scripts/',
 	MESSAGES = 'Ronda-mensagens.js',
 	CORE = 'Ronda-core.js',
 	// Assistentes, na ordem de execução; a barra é montada depois, quando o documento está pronto
@@ -35,6 +39,14 @@ var BASE = 'Usuário:Little Sunshine/Scripts/',
 		'mediawiki.storage',
 		'mediawiki.notification'
 	];
+
+// Só na Wikipédia em português. Os endereços abaixo são relativos ao wiki aberto e o
+// código baixado é executado: em outro wiki (global.js, por exemplo), o mesmo título
+// pode cair no domínio principal, que qualquer pessoa pode criar, e o carregador
+// executaria o texto dela na sessão de quem usa o Ronda.
+if ( mw.config.get( 'wgDBname' ) !== HOME_WIKI ) {
+	return;
+}
 
 // Evita carregar duas vezes (ex.: script de usuário + gadget)
 if ( window.ronda || window.rondaLoaderStarted ) {

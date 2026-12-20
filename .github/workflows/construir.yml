@@ -10,7 +10,7 @@
 # Os testes (npm test) rodam antes de gerar; se falharem, nada é gravado nem publicado.
 # No main, grava wiki/ e dist/ no branch "gerados" (um único commit, refeito a cada
 # construção; o main é protegido e só aceita pull requests) e, num trabalho separado
-# no ambiente "wiki" (que pode exigir aprovação), publica na wiki as páginas que
+# no ambiente "wiki" (que precisa exigir aprovação; veja o passo "Conferir a proteção"), publica na wiki as páginas que
 # mudaram, com a senha de robô dos segredos WIKI_BOT_USER e WIKI_BOT_PASSWORD
 # (sem eles, a publicação é pulada).
 # Em tags v* (ex.: v1.0.0), anexa os arquivos à versão no GitHub.
@@ -115,7 +115,37 @@ jobs:
       (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publicar))
     runs-on: ubuntu-latest
     environment: wiki
+    # Este trabalho não grava no repositório; "actions: read" é para ler a configuração do ambiente
+    permissions:
+      contents: read
+      actions: read
     steps:
+      # A senha de robô do ambiente "wiki" edita o JavaScript que quem usa o Ronda executa
+      # (inclusive administradores). Sem revisor obrigatório, qualquer merge no main publica
+      # sem ninguém aprovar; sem restrição de branches, um workflow alterado em outro branch
+      # pode pedir os segredos do ambiente. Sem essas duas proteções, nada é publicado.
+      - name: Conferir a proteção do ambiente wiki
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          amb=$(gh api "repos/${GITHUB_REPOSITORY}/environments/wiki")
+          revisores=$(printf '%s' "$amb" | jq '[.protection_rules[]? | select(.type == "required_reviewers") | .reviewers[]?] | length')
+          ramos=$(printf '%s' "$amb" | jq '.deployment_branch_policy != null')
+          falta=0
+          if [ "$revisores" -lt 1 ]; then
+            echo "::error::O ambiente wiki não tem revisores obrigatórios (Settings › Environments › wiki › Required reviewers)."
+            falta=1
+          fi
+          if [ "$ramos" != "true" ]; then
+            echo "::error::O ambiente wiki aceita qualquer branch (Settings › Environments › wiki › Deployment branches: só main)."
+            falta=1
+          fi
+          if [ "$falta" = 1 ]; then
+            echo "Veja docs/desenvolvimento.md#proteções-do-repositório. Nada foi publicado."
+            exit 1
+          fi
+          echo "Ambiente wiki protegido: $revisores revisor(es), branches restritos."
+
       - uses: actions/checkout@v5
 
       - uses: actions/setup-node@v5

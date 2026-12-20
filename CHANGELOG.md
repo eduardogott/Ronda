@@ -3,6 +3,11 @@
 O número da versão fica em `ronda.version` (em `src/Ronda-core.js`) e no `package.json`, e aparece na dica do nome "Ronda" na barra.
 Esquema: `0.MENOR.CORREÇÃO` até a versão 1.0, que será a primeira publicada como gadget. Veja como subir a versão em [docs/desenvolvimento.md](docs/desenvolvimento.md#versões).
 
+## 0.18.8 — 20/12/2026
+Segurança do carregamento e da publicação.
+- **O Ronda só roda na Wikipédia em português.** O carregador pede os arquivos ao wiki que estiver aberto e executa o que recebe; em wikis sem o domínio "Usuário" (en, Meta, Commons…), o título `Usuário:Little Sunshine/Scripts/…` cai no domínio principal, que qualquer pessoa pode criar. Com o Ronda no `global.js`, abrir uma página nesses wikis executaria o texto dessa página na sessão de quem usa o Ronda. Agora o carregador e o núcleo param fora da pt.wiki (`wgDBname` diferente de `ptwiki`), sem pedir nem executar nada, e os temas e o "Atualizar o Ronda" também. A documentação deixa de sugerir o `importScript` no `global.js`.
+- **Publicação na wiki só com aprovação.** O workflow recusa publicar se o ambiente `wiki` não tiver revisor obrigatório e restrição de branches, e o trabalho de publicação perde a permissão de gravar no repositório. As proteções necessárias estão em [docs/desenvolvimento.md](docs/desenvolvimento.md#proteções-do-repositório).
+
 ## 0.18.7 — 20/12/2026
 Auditoria das camadas de infraestrutura (ambiente do MediaWiki, contrato dos módulos, isolamento de falhas, consultas, filas e testes).
 - **Fila ESR vencidas: falha não vira "nenhuma vencida".** Quando a listagem de todas as subcategorias vencidas falhava, a fila dizia "Nenhuma eliminação semirrápida vencida."; agora mostra "Não foi possível obter a lista". Se só algumas falham, as outras aparecem e o console diz qual subcategoria faltou. Nas filas com subcategorias, a subcategoria que falha também fica registrada no console.
