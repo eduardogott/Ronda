@@ -3,6 +3,9 @@
 O número da versão fica em `ronda.version` (em `src/Ronda-core.js`) e no `package.json`, e aparece na dica do nome "Ronda" na barra.
 Esquema: `0.MENOR.CORREÇÃO` até a versão 1.0, que será a primeira publicada como gadget. Veja como subir a versão em [docs/desenvolvimento.md](docs/desenvolvimento.md#versões).
 
+## 0.20.0 — 22/12/2026
+- Tema **Dusk**: a barra, os painéis e as janelas em azul-noite, com texto claro, links azuis e um fio de pôr do sol (azul, lilás e laranja) embaixo do nome Ronda, do título das janelas e da aba aberta das preferências. É escuro sempre, também nos temas da wiki sem modo escuro (Vector legado, MonoBook e Timeless). A paleta é a do [Duskpedia](https://github.com/eduardogott/duskpedia), mas o tema não depende dele. O arquivo dá valores fixos às variáveis que o CSS principal já usa, só dentro dos elementos do Ronda.
+
 ## 0.19.2 — 22/12/2026
 - **Religar**: uma ligação cujo texto já era o título novo, como `[[Antigo|Novo]]`, virava `[[Novo|Novo]]`. Agora vira `[[Novo]]`, que mostra o mesmo texto, também com âncora (`[[Novo#Seção]]`) e com o ":" inicial (`[[:Novo]]`). Um texto diferente, mesmo só na maiúscula ou num sublinhado, é mantido.
 - **Faixa de novidades** (a que se abre depois de uma atualização): os links "histórico de versões", "fechar" e "não mostrar mais" estavam quase pretos, pela cor que o jQuery UI dá aos links de `.ui-state-highlight` (#777620). Agora são azuis como os links da wiki, também no modo escuro.
