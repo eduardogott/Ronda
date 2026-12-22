@@ -18,10 +18,13 @@ O Ronda original funciona de outro jeito: o CSS principal só aplica o estilo no
 
 O Codex também segue o modo claro/escuro: não tem paleta própria, usa as variáveis do Codex que a wiki define (com valores de reserva para skins sem elas) e só redesenha a barra, as janelas e os componentes no formato dos do Codex. Não é uma migração para o Codex: tudo continua sendo jQuery UI.
 
+O Dusk tem paleta própria e fixa, como manda a regra, mas não sai do esqueleto comum: define os valores das variáveis do Codex dentro dos elementos do Ronda, e o CSS principal faz o resto. Só as peças do jQuery UI (campos, abas, menus, avisos) têm regras próprias.
+
 | Arquivo | Tema |
 |---|---|
 | original.css | Ronda original (a aparência até a 0.7.20: barra clara e jQuery UI puro) |
 | codex.css | Codex (wiki moderna) |
+| dusk.css | Dusk |
 | previsao.css | Previsão do tempo |
 | prova.css | Prova (preto e branco) |
 | passaporte.css | Passaporte |
